@@ -1,0 +1,761 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonny Motors</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+background:rgba(0,0,0,0.92);
+backdrop-filter:blur(12px);
+z-index:999;
+border-bottom:1px solid rgba(255,208,0,0.15);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 7%;
+}
+
+.logo{
+width:220px;
+filter:
+drop-shadow(0 0 10px rgba(255,208,0,0.7))
+drop-shadow(0 0 20px rgba(255,208,0,0.3));
+transition:0.4s;
+}
+
+.logo:hover{
+transform:scale(1.05);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:0.3s;
+position:relative;
+}
+
+nav ul li a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-8px;
+width:0%;
+height:3px;
+background:#ffd000;
+transition:0.3s;
+}
+
+nav ul li a:hover::after{
+width:100%;
+}
+
+nav ul li a:hover{
+color:#ffd000;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:140px 7%;
+background:
+linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1920&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+gap:50px;
+}
+
+.hero-text{
+max-width:650px;
+animation:fadeUp 1s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.tag{
+color:#ffd000;
+font-weight:700;
+letter-spacing:2px;
+margin-bottom:15px;
+display:inline-block;
+}
+
+.hero h1{
+font-size:80px;
+line-height:1.05;
+margin-bottom:20px;
+font-weight:800;
+}
+
+.yellow{
+color:#ffd000;
+}
+
+.hero p{
+font-size:20px;
+line-height:1.8;
+color:#d8d8d8;
+margin-bottom:40px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:50px;
+}
+
+.btn{
+padding:18px 34px;
+border-radius:14px;
+text-decoration:none;
+font-weight:700;
+transition:0.3s;
+display:inline-flex;
+align-items:center;
+gap:10px;
+}
+
+.btn-whatsapp{
+background:#ffd000;
+color:black;
+box-shadow:0 0 20px rgba(255,208,0,0.35);
+}
+
+.btn-whatsapp:hover{
+transform:translateY(-5px);
+}
+
+.btn-cita{
+border:2px solid #ffd000;
+color:white;
+}
+
+.btn-cita:hover{
+background:#ffd000;
+color:black;
+}
+
+.features{
+display:flex;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.feature{
+display:flex;
+align-items:center;
+gap:10px;
+color:#d8d8d8;
+}
+
+.feature i{
+color:#ffd000;
+font-size:24px;
+}
+
+.hero-image img{
+width:700px;
+max-width:100%;
+border-radius:30px;
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+animation:float 5s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-15px);}
+100%{transform:translateY(0px);}
+}
+
+.section{
+padding:110px 7%;
+}
+
+.section-title{
+font-size:52px;
+text-align:center;
+margin-bottom:70px;
+font-weight:800;
+}
+
+.section-title span{
+color:#ffd000;
+}
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#0f0f0f;
+padding:35px;
+border-radius:22px;
+border:1px solid rgba(255,208,0,0.12);
+transition:0.4s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(255,208,0,0.15);
+}
+
+.card i{
+font-size:55px;
+color:#ffd000;
+margin-bottom:20px;
+}
+
+.card h3{
+font-size:24px;
+margin-bottom:15px;
+}
+
+.card p{
+color:#cfcfcf;
+line-height:1.7;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:70px;
+}
+
+.stat{
+background:#0f0f0f;
+padding:40px;
+border-radius:20px;
+text-align:center;
+border:1px solid rgba(255,208,0,0.12);
+}
+
+.stat h2{
+font-size:50px;
+color:#ffd000;
+margin-bottom:10px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:18px;
+transition:0.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.testimonial{
+background:#0f0f0f;
+padding:35px;
+border-radius:20px;
+border:1px solid rgba(255,208,0,0.12);
+}
+
+.testimonial h4{
+color:#ffd000;
+margin-bottom:10px;
+}
+
+.contact-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.contact-box,
+.form-box{
+background:#0f0f0f;
+padding:40px;
+border-radius:25px;
+border:1px solid rgba(255,208,0,0.15);
+}
+
+.contact-box h3,
+.form-box h3{
+font-size:34px;
+margin-bottom:30px;
+}
+
+.contact-item{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
+}
+
+.contact-item i{
+font-size:28px;
+color:#ffd000;
+}
+
+.form-group{
+margin-bottom:20px;
+}
+
+input,
+textarea{
+width:100%;
+padding:16px;
+border:none;
+outline:none;
+border-radius:12px;
+background:#1b1b1b;
+color:white;
+font-size:16px;
+}
+
+textarea{
+height:160px;
+resize:none;
+}
+
+.submit-btn{
+width:100%;
+padding:18px;
+background:#ffd000;
+border:none;
+border-radius:12px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+transform:scale(1.02);
+}
+
+footer{
+padding:35px;
+background:black;
+text-align:center;
+color:#8d8d8d;
+margin-top:80px;
+}
+
+@media(max-width:1000px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.features{
+justify-content:center;
+}
+
+.contact-container{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:48px;
+}
+
+nav{
+display:none;
+}
+
+.logo{
+width:170px;
+}
+
+.section-title{
+font-size:38px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<img
+src="https://mezadionicio9785-cmyk.github.io/taller-jonny222/jonny%20motors(1).jpeg"
+class="logo">
+
+<nav>
+
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#galeria">Galería</a></li>
+<li><a href="#opiniones">Opiniones</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+
+</nav>
+
+<a
+href="https://wa.me/51999999999"
+target="_blank"
+class="btn btn-whatsapp">
+
+<i class="fab fa-whatsapp"></i>
+WhatsApp
+
+</a>
+
+</div>
+
+</header>
+
+<section class="hero" id="inicio">
+
+<div class="hero-text">
+
+<span class="tag">
+JONNY MOTORS
+</span>
+
+<h1>
+Tu auto en las
+<span class="yellow">
+mejores manos
+</span>
+</h1>
+
+<p>
+Calidad, confianza y experiencia en cada reparación.
+Taller multimarca con garantía y atención profesional.
+</p>
+
+<div class="buttons">
+
+<a
+href="https://wa.me/51999999999"
+target="_blank"
+class="btn btn-whatsapp">
+
+<i class="fab fa-whatsapp"></i>
+Escríbenos por WhatsApp
+
+</a>
+
+<a
+href="#contacto"
+class="btn btn-cita">
+
+<i class="fa-regular fa-calendar"></i>
+Agendar Cita
+
+</a>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+<i class="fa-solid fa-wrench"></i>
+Diagnóstico Profesional
+</div>
+
+<div class="feature">
+<i class="fa-solid fa-gear"></i>
+Repuestos de Calidad
+</div>
+
+<div class="feature">
+<i class="fa-solid fa-circle-check"></i>
+Garantía en cada servicio
+</div>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section class="section" id="servicios">
+
+<h2 class="section-title">
+Nuestros <span>Servicios</span>
+</h2>
+
+<div class="services">
+
+<div class="card">
+<i class="fa-solid fa-engine-warning"></i>
+<h3>Mecánica General</h3>
+<p>
+Reparación completa de motores,
+transmisiones y frenos.
+</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-laptop-code"></i>
+<h3>Escaneo Automotriz</h3>
+<p>
+Diagnóstico computarizado
+para detectar fallas rápidamente.
+</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-oil-can"></i>
+<h3>Mantenimiento</h3>
+<p>
+Cambio de aceite,
+filtros y revisión preventiva.
+</p>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-car-burst"></i>
+<h3>Suspensión y Frenos</h3>
+<p>
+Revisión y reparación
+de suspensión y amortiguadores.
+</p>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<h2>+500</h2>
+<p>Clientes Satisfechos</p>
+</div>
+
+<div class="stat">
+<h2>+1200</h2>
+<p>Autos Reparados</p>
+</div>
+
+<div class="stat">
+<h2>100%</h2>
+<p>Trabajo Garantizado</p>
+</div>
+
+<div class="stat">
+<h2>+5</h2>
+<p>Años de Experiencia</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="galeria">
+
+<h2 class="section-title">
+Galería de <span>Trabajos</span>
+</h2>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<section class="section" id="opiniones">
+
+<h2 class="section-title">
+Lo que dicen nuestros <span>clientes</span>
+</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+
+<h4>⭐ Carlos M.</h4>
+
+<p>
+“Excelente servicio, rápidos,
+honestos y muy profesionales.”
+</p>
+
+</div>
+
+<div class="testimonial">
+
+<h4>⭐ Valeria R.</h4>
+
+<p>
+“Mi auto quedó perfecto,
+100% recomendado.”
+</p>
+
+</div>
+
+<div class="testimonial">
+
+<h4>⭐ Diego L.</h4>
+
+<p>
+“Los mejores en diagnóstico
+y reparación.”
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="contacto">
+
+<div class="contact-container">
+
+<div class="contact-box">
+
+<h3>Contáctanos</h3>
+
+<div class="contact-item">
+<i class="fa-solid fa-location-dot"></i>
+Lima, Perú
+</div>
+
+<div class="contact-item">
+<i class="fa-solid fa-phone"></i>
++51 999 999 999
+</div>
+
+<div class="contact-item">
+<i class="fa-solid fa-envelope"></i>
+jonnymotors@gmail.com
+</div>
+
+<div class="contact-item">
+<i class="fa-solid fa-clock"></i>
+Lunes - Sábado
+</div>
+
+</div>
+
+<div class="form-box">
+
+<h3>Envíanos tu mensaje</h3>
+
+<form>
+
+<div class="form-group">
+<input type="text" placeholder="Tu nombre">
+</div>
+
+<div class="form-group">
+<input type="email" placeholder="Tu correo">
+</div>
+
+<div class="form-group">
+<input type="text" placeholder="Tu teléfono">
+</div>
+
+<div class="form-group">
+<textarea placeholder="Escribe tu mensaje"></textarea>
+</div>
+
+<button class="submit-btn">
+Enviar Mensaje
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Jonny Motors - Todos los derechos reservados
+
+</footer>
+
+</body>
+</html>
+```
